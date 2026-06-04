@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { loadStripe } from "@stripe/stripe-js";
 import {
   CheckoutElementsProvider,
+  CurrencySelectorElement,
   PaymentElement,
   useCheckoutElements,
 } from "@stripe/react-stripe-js/checkout";
@@ -61,6 +62,7 @@ function SetupForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
+      <CurrencySelectorElement />
       <PaymentElement />
       <button
         type="submit"
@@ -127,7 +129,7 @@ export default function Home() {
       {clientSecret && stripePromise ? (
         <CheckoutElementsProvider
           stripe={stripePromise}
-          options={{ clientSecret }}
+          options={{ clientSecret, adaptivePricing: { allowed: true } }}
         >
           <SetupForm />
         </CheckoutElementsProvider>
