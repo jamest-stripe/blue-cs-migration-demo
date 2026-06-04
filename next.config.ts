@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  allowedDevOrigins: ["jamest-bupa.tunnel.stripe.me"],
 };
 
 export default nextConfig;

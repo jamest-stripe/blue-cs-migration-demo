@@ -8,6 +8,7 @@ export async function POST() {
       automatic_payment_methods: { enabled: true },
       payment_method_configuration: "pmc_1Tdh9jHgnXiWV2cwTlcAffPt",
       customer: "cus_Ucx660Pc3sKp8f",
+      usage: "off_session",
     });
 
     return NextResponse.json({
