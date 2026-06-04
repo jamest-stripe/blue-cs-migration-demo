@@ -7,7 +7,7 @@ export async function POST() {
     const setupIntent = await stripe.setupIntents.create({
       automatic_payment_methods: { enabled: true },
       payment_method_configuration: "pmc_1Tdh9jHgnXiWV2cwTlcAffPt",
-      customer: "cus_Ucx660Pc3sKp8f",
+      customer: "cus_UdkIdYq8IxaxR3",
     });
 
     return NextResponse.json({
